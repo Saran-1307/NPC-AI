@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Townfolk 2D · NPC Playground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><i class="pixel sprout"></i>Townfolk<span>2D</span></div>
+    <h1>NPC Playground</h1>
+    <div class="playback">
+      <button id="pause" aria-label="Pause simulation" title="Pause or resume (Space)"><svg viewBox="0 0 20 20"><path d="M6 4v12M14 4v12" stroke-width="3.5"/></svg><span>Pause</span></button>
+      <div class="speed" role="group" aria-label="Simulation speed">
+        <button aria-pressed="true" data-rate="1">1×</button><button aria-pressed="false" data-rate="2">2×</button><button aria-pressed="false" data-rate="4">4×</button>
+      </div>
+      <button id="reset" aria-label="Restart village" title="Restart village"><svg viewBox="0 0 20 20"><path d="M3 3v5h5M3 8a7 7 0 1 1 .7 6"/></svg></button>
+    </div>
+  </header>
+  <section class="workspace">
+    <div class="stage">
+      <div class="world">
+        <canvas width="1440" height="960" aria-label="Willowbrook village. Select a villager here or using the buttons below."></canvas>
+        <div class="badge"><svg viewBox="0 0 20 20"><path d="M17 8q0 4-7 10Q3 12 3 8a7 7 0 0 1 14 0Z"/><circle cx="10" cy="8" r="2.4"/></svg>Willowbrook</div>
+      </div>
+      <footer>
+        <div id="villagers" role="group" aria-label="Select villager"></div>
+        <label><input id="route" type="checkbox" checked><span></span>Show route</label>
+      </footer>
+    </div>
+    <aside>
+      <section class="identity">
+        <button class="portrait" id="edit" aria-label="Preview and replace character sprites" title="Preview and replace sprites"><span class="face" id="face"></span><svg viewBox="0 0 20 20"><path d="m3 13 10-10 4 4-10 10-5 1ZM11 5l4 4"/></svg></button>
+        <div><h2 id="name"></h2><div id="state"></div></div>
+        <div class="arrows">
+          <button id="prev" aria-label="Previous villager"><svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg></button>
+          <button id="next" aria-label="Next villager"><svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg></button>
+        </div>
+      </section>
+      <section class="stats">
+        <div class="statrow"><span>Goal</span><b id="goal"></b></div>
+        <div class="statrow"><span>Hunger</span><b id="hunger"></b></div>
+        <div class="track"><div id="fill"></div></div>
+        <div class="inventory">
+          <div><i class="pixel coin"></i>Coins <b id="coins"></b></div>
+          <div><i class="pixel apple"></i>Apples <b id="apples"></b></div>
+        </div>
+      </section>
+      <section class="actions">
+        <div class="sectionHead"><h3>Actions</h3><label><input id="auto" type="checkbox" checked><span></span>Auto</label></div>
+        <div class="grid">
+          <button data-action="Patrol"><i class="pixel pin"></i>Patrol</button>
+          <button data-action="Buy" title="Buy one apple for 3 coins"><i class="pixel store"></i>Buy apple</button>
+          <button data-action="Eat"><i class="pixel apple"></i>Eat</button>
+          <button data-action="Rest"><i class="pixel moon"></i>Rest</button>
+        </div>
+      </section>
+      <section class="history">
+        <div class="sectionHead"><h3>Activity</h3><span id="time"></span></div>
+        <ol id="events" aria-live="polite"></ol>
+      </section>
+    </aside>
+  </section>
+  <div id="error" hidden></div>
+  <dialog id="sprites" aria-labelledby="sprite-heading">
+    <div class="sectionHead">
+      <h3 id="sprite-heading"></h3>
+      <button id="done">Done</button>
+    </div>
+    <div class="spriteView">
+      <div id="sample"><div class="face"></div></div>
+      <div id="slots">
+        <button>Idle</button><button>Walking</button><button>Purchasing</button>
+        <button>Eating</button><button>Resting</button>
+      </div>
+    </div>
+    <p id="hint">Choose a PNG with one square frame or a row of up to 32 square frames. Changes stay in this tab.</p>
+    <input id="upload" type="file" accept="image/png" hidden>
+    <div class="sectionHead"><button id="choose">Replace sprite</button><button id="restore">Use default</button></div>
+    <p role="status" id="upload-status"></p>
+  </dialog>
+</main>
+<script src="data.js"></script>
+<script src="simulation.js"></script>
+<script src="playground.js"></script>
+</body>
+</html>
